@@ -3,9 +3,16 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Ciana Zamora</title>
+  <title>Ciana Zamora | Software Engineer</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" href="images/tree-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Licorice&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Montserrat:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap" rel="stylesheet">
@@ -16,50 +23,75 @@
 
 <body>
 
-  <div class="top-container">
-    <img class="top-cloud" src="images/cloud.png" alt="cloud-image">
-    <h1>I'm Ciana.</h1>
-    <h2>a junior software engineer.</h2>
-    <img class="bottom-cloud" src="images/cloud.png" alt="cloud-image">
-    <img src="images/mountain.png" alt="mountain-image">
-  </div>
+  <header class="top-container">
+    <nav class="nav-container">
+      
+      <div class="nav-links">
+        <a href="index.html" class="active">About</a>
+        <a href="work.html">Work</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <div class="header-content">
+      <span class="brand-name">Ciana Zamora</span>
+      <h2>JUNIOR SOFTWARE ENGINEER</h2>
+    </div>
+  
+  </header>
 
   <div class="middle-container">
     <div class="profile">
       <img class="ciana-img" src="images/ciana_headshot.png" alt="ciana-img">
       <h2>Hello.</h2>
-      <p>I'm a junior software developer based in Portland, Oregon. I enjoy bringing creativity to problem-solving. </p>
+      <p class="subtitle">Building efficient systems & elegant solutions in Portland, OR</p>
     </div>
-
     <hr>
-    <div class="skills">
-      <h2>My Skills.</h2>
-      <div class="skill-row">
-        <img class="dna-img" src="images/dna.png" alt="dna-img">
-        <h3>Making Oligos</h3>
-        <p>I work for a leading oligo manufacturing laboratory. I synthesize DNA and it is a very rewarding job.</p>
-      </div>
 
-      <div class="skill-row">
-        <img class="cinnamon-img" src="images/cinnamon.png" alt="cinnamon-img">
-        <h3>Connoisseur of Cinnamon Rolls</h3>
-        <p> My grandma made the best cinnamon rolls. So when I grew up, I made it my mission to do the same.</p>
+    <main class="main-content">
+    <!-- Professional Background -->
+    <section class="section-container">
+      <h2 class="section-heading">Professional Experience</h2>
+      <div class="timeline">
+        
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>Junior Software Engineer</h3>
+            <p class="timeline-location-date">Shamrock Solutions | Present</p>
+          </div>
+          <p class="timeline-text">
+           Working on the development of software that works.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>Administrative & IT Support Specialist</h3>
+            <p class="timeline-location-date">Hilary Carter Law | Present</p>
+          </div>
+          <p class="timeline-text">
+            Managed local IT configurations, developed automated templates, optimized digital filing <br>
+            architectures, and resolved systems administration tasks to streamline internal operations.
+          </p>
+        </div>
+
       </div>
-    </div>
+    </section>
+  </main>
+
     <hr>
     <div class="contact-me">
-      <h2>Get In Touch</h2>
-      <h3>Lets talk over tea!</h3>
-      <p>We can bond over our love of baking and learning code.</p>
-      <a class="btn" href="mailto:lookmonkeyciana@gmail.com">Contact Me</a>
+      <a class="contact-link-sleek" href="mailto:lookmonkeyciana@gmail.com">
+        Get in touch <span class="arrow">&rarr;</span>
+      </a>
     </div>
 
     <div class="bottom-container">
       <a class="footer-link" href="https://www.linkedin.com/in/ciana-zamora/">LinkedIn</a>
+      <a class="footer-link" href="https://github.com/Cinnabunnn" target="_blank">GitHub</a>
       <p class="copyright">© Ciana Zamora.</p>
     </div>
 
 
 </body>
-
 </html>

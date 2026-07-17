@@ -1,7 +1,11 @@
 body {
+  background-color: #F8EDE3;
+  color: #798777;
   margin: 0;
   text-align: center;
-  font-family: 'Merriweather', serif;
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
 }
 hr {
   border-color: #D3E0DC;
@@ -11,70 +15,88 @@ hr {
 }
 
 a {
-  color: #FFC4C4;
+  color: #798777;
   font-family: 'Montserrat', sans-serif;
   margin: 10px 20px;
   text-decoration: none;
 }
 
 a:hover {
-  color: #F3DFE3;
+  color: #798777;
 }
 
-h1 {
-  margin: 50px auto 0 auto;
-  font-size: 5.625rem;
-  font-family: 'Sacramento', cursive;
-  color: #377D71;
-}
 
+h1, h3 {
+  color: #556253;
+}
 h2 {
-  color: #FFC4C4;
-  line-height: normal;
-  font-size: 2.5rem;
+  color: #556253;
   font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
 }
 
-h3 {
-  color: #FBA1A1;
-  font-family: 'Montserrat', sans-serif;
+.nav-container {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.brand-name {
+  font-family: 'Licorice', cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: #798777;
+  font-size: 6rem; /* Dramatically larger to compensate for the thin script font */
+  line-height: 1.1;
+  display: block; /* Pushes the 'Software Engineer' subtitle directly below it */
+  margin-bottom: 10px; /* Adds a clean gap below your name */
+  margin-top: 100px;
 }
 
-.top-container {
-  position: relative;
-  background-color: #9ED2C6;
-  padding-top: 100px;
+.nav-links a {
+  color: #798777;
+  transition: color 0.2s ease-in-out;
 }
 
-/* .middle-container {
-} */
-
-.bottom-container {
-  background-color: #139487;
-  padding: 50px 0 20px;
+.nav-links a:hover {
+  color: #556253;
+  border-bottom: 2px solid #BDD2B6;
 }
 
+/* Smooth scrolling when clicking nav links */
+html {
+  scroll-behavior: smooth;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px; /* Adjusts the space keeping them side-by-side */
+  margin-bottom: 16px;
+}
+
+.footer-link {
+  color: #798777;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #556253;
+}
 .contact-me {
   width: 40%;
   margin: 40px auto 60px;
 }
 
 .copyright {
-  color: #F3DFE3;
+  color: #A2B29F;
   font-size: 0.75rem;
   padding: 20px;
-}
-
-.top-cloud {
-  position: absolute;
-  right: 300px;
-  top: 50px;
-}
-
-.bottom-cloud {
-  position: absolute;
-  left: 300px;
-  bottom: 300px;
 }
 
 .skill-row {
@@ -89,42 +111,34 @@ text-align: left;
   padding-top: 50px;
 }
 
-.dna-img {
-  margin-right: 25px;
-  float: left;
-  width: 25%;
-}
 
-.cinnamon-img {
-  margin-left: 30px;
-  float: right;
-  width: 25%;
-}
-
-.btn {
-  background: #FCDADA;
-  background-image: -webkit-linear-gradient(top, #FCDADA, #FFA5A5);
-  background-image: -moz-linear-gradient(top, #FCDADA, #FFA5A5);
-  background-image: -ms-linear-gradient(top, #FCDADA, #FFA5A5);
-  background-image: -o-linear-gradient(top, #FCDADA, #FFA5A5);
-  background-image: linear-gradient(to bottom, #FCDADA, #FFA5A5);
-  -webkit-border-radius: 8;
-  -moz-border-radius: 8;
-  border-radius: 8px;
-  font-family: 'Montserrat', sans-serif;
-  color: #ffffff;
-  font-size: 20px;
-  padding: 10px 20px 10px 20px;
+.contact-link-sleek {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #798777;
   text-decoration: none;
-  margin: auto;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  /* padding: 10px 0; */
+  border-bottom: 1px solid transparent;
 }
 
-.btn:hover {
-  background: #FFC4C4;
-  background-image: -webkit-linear-gradient(top, #FFC4C4, #FF869E);
-  background-image: -moz-linear-gradient(top, #FFC4C4, #FF869E);
-  background-image: -ms-linear-gradient(top, #FFC4C4, #FF869E);
-  background-image: -o-linear-gradient(top, #FFC4C4, #FF869E);
-  background-image: linear-gradient(to bottom, #FFC4C4, #FF869E);
-  text-decoration: none;
+/* The arrow element */
+.contact-link-sleek .arrow {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effects */
+.contact-link-sleek:hover {
+  color: #BDD2B6;
+  border-bottom: 1px solid #BDD2B6; /* Adds a very thin, sharp underline on hover */
+}
+
+.contact-link-sleek:hover .arrow {
+  transform: translateX(6px); /* Smoothly slides the arrow to the right */
 }
