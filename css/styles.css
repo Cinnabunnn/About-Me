@@ -1,17 +1,19 @@
 body {
-  background-color: #F8EDE3;
+  background-color: #f8ede3;
+  background-image: url("../images/maze-white.png");
   color: #798777;
   margin: 0;
+  padding: 0;
   text-align: center;
   font-family: 'Montserrat', sans-serif;
-  margin: 0;
-  padding: 0;
 }
+
 hr {
-  border-color: #D3E0DC;
+  border-color: #A2B29F;
   border-width: 5px;
   border-style: dotted none none;
   width: 5%;
+  margin: 40px auto;
 }
 
 a {
@@ -25,34 +27,50 @@ a:hover {
   color: #798777;
 }
 
-
 h1, h3 {
   color: #556253;
 }
+
 h2 {
   color: #556253;
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
 }
 
+/* Updated to position: fixed to guarantee it floats down the screen with you */
 .nav-container {
-  display:flex;
-  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(248, 237, 227, 0.9); /* Translucent background */
+  backdrop-filter: blur(5px);                  /* Frosted-glass effect */
+  -webkit-backdrop-filter: blur(5px);          /* Safari support */
+  display: flex;
+  justify-content: flex-start;                 /* Aligns nav choices smoothly to the left */
   align-items: center;
   padding: 20px 40px;
   width: 100%;
   box-sizing: border-box;
+  z-index: 1000;                               /* Keeps navigation safely layered over images/text */
+  border-bottom: 1px solid rgba(211, 224, 220, 0.5);
 }
+
 .brand-name {
   font-family: 'Licorice', cursive;
   font-weight: 400;
   font-style: normal;
   color: #798777;
-  font-size: 6rem; /* Dramatically larger to compensate for the thin script font */
-  line-height: 1.1;
-  display: block; /* Pushes the 'Software Engineer' subtitle directly below it */
-  margin-bottom: 10px; /* Adds a clean gap below your name */
-  margin-top: 100px;
+  font-size: 6rem; 
+  line-height: 1.4;
+  display: block; 
+  margin-bottom: 10px; 
+  margin-top: 120px;                           /* Pushes your name down so it isn't hidden under the fixed nav */
+}
+
+.nav-links a.active {
+  color: #556253 !important;
+  border-bottom: 2px solid #BDD2B6;
+  font-weight: 600;
 }
 
 .nav-links a {
@@ -65,15 +83,72 @@ h2 {
   border-bottom: 2px solid #BDD2B6;
 }
 
+/* Gives your single-page layout targets clean breathing room on scroll */
+.scroll-section {
+  scroll-margin-top: 100px;                    /* Snaps section titles perfectly below the fixed nav */
+  padding-top: 200px;
+  padding-bottom: 200px;
+}
+
 /* Smooth scrolling when clicking nav links */
 html {
   scroll-behavior: smooth;
 }
 
+.main-content {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section-container {
+  padding: 40px 0;
+}
+
+.section-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;         
+  text-transform: uppercase; 
+  letter-spacing: 2px;      
+  color: #556253;
+  font-size: 1.4rem;        
+  margin-bottom: 40px;      
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: left; 
+}
+
+.timeline-header h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.3rem;
+}
+
+.timeline-location-date {
+  margin: 0 0 10px 0;
+  font-style: italic;
+  color: #798777;
+  font-size: 0.95rem;
+}
+
+.timeline-text {
+  margin: 0;
+  line-height: 1.6;
+  color: #798777;
+}
+
+.bottom-container {
+  margin-top: 60px;
+  padding-bottom: 40px;
+}
+
 .footer-links {
   display: flex;
   justify-content: center;
-  gap: 24px; /* Adjusts the space keeping them side-by-side */
+  gap: 24px; 
   margin-bottom: 16px;
 }
 
@@ -88,6 +163,7 @@ html {
 .footer-link:hover {
   color: #556253;
 }
+
 .contact-me {
   width: 40%;
   margin: 40px auto 60px;
@@ -101,8 +177,8 @@ html {
 
 .skill-row {
   width: 50%;
-  margin: 100px auto 100px auto;
-text-align: left;
+  margin: 100px auto;
+  text-align: left;
   line-height: 2;
 }
 
@@ -111,11 +187,10 @@ text-align: left;
   padding-top: 50px;
 }
 
-
 .contact-link-sleek {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-sans);
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
   color: #798777;
@@ -123,22 +198,19 @@ text-align: left;
   letter-spacing: 1px;
   text-transform: uppercase;
   transition: color 0.3s ease;
-  /* padding: 10px 0; */
   border-bottom: 1px solid transparent;
 }
 
-/* The arrow element */
 .contact-link-sleek .arrow {
   margin-left: 8px;
   transition: transform 0.3s ease;
 }
 
-/* Hover Effects */
 .contact-link-sleek:hover {
   color: #BDD2B6;
-  border-bottom: 1px solid #BDD2B6; /* Adds a very thin, sharp underline on hover */
+  border-bottom: 1px solid #BDD2B6; 
 }
 
 .contact-link-sleek:hover .arrow {
-  transform: translateX(6px); /* Smoothly slides the arrow to the right */
+  transform: translateX(6px); 
 }

@@ -23,34 +23,42 @@
 
 <body>
 
-  <header class="top-container">
-    <nav class="nav-container">
-      
-      <div class="nav-links">
-        <a href="index.html" class="active">About</a>
-        <a href="work.html">Work</a>
-        <a href="contact.html">Contact</a>
-      </div>
-    </nav>
+  <!-- Navigation bar placed at the body level to ensure it stays fixed on scroll -->
+  <nav class="nav-container">
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#About">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
+  
+  <header id="home" class="top-container scroll-section">
     <div class="header-content">
       <span class="brand-name">Ciana Zamora</span>
       <h2>JUNIOR SOFTWARE ENGINEER</h2>
+
+      <img class="ciana-img" src="images/ciana_headshot.png" alt="ciana-img">
     </div>
-  
   </header>
 
-  <div class="middle-container">
-    <div class="profile">
-      <img class="ciana-img" src="images/ciana_headshot.png" alt="ciana-img">
-      <h2>Hello.</h2>
-      <p class="subtitle">Building efficient systems & elegant solutions in Portland, OR</p>
-    </div>
-    <hr>
+  <main class="main-content">
 
-    <main class="main-content">
-    <!-- Professional Background -->
-    <section class="section-container">
+    <!-- NEW: About Me Section -->
+    <section id="About" class="section-container scroll-section">
+      <h2 class="section-heading">About Me</h2>
+      <div class="about-content">
+        <p>
+          Hi, I'm Ciana! I am a software engineer driven by a fascination for systems architecture, memory management, and algorithmic efficiency. With a background rooted in analytical chemistry and precision hardware tracking, I approach software development with a deep respect for resource management, structured logic, and meticulous problem-solving.
+        </p>
+        <p>
+          Whether diving into low-level systems logic, profiling code for runtime speed, or structuring elegant front-end interfaces, I love translating complex technical problems into exceptionally clean, working solutions.
+        </p>
+      </div>
+    </section>
+    <hr>
+    <section id="work" class="section-container scroll-section">
       <h2 class="section-heading">Professional Experience</h2>
       <div class="timeline">
         
@@ -60,7 +68,7 @@
             <p class="timeline-location-date">Shamrock Solutions | Present</p>
           </div>
           <p class="timeline-text">
-           Working on the development of software that works.
+             Working on the development of software that works.
           </p>
         </div>
 
@@ -70,8 +78,8 @@
             <p class="timeline-location-date">Hilary Carter Law | Present</p>
           </div>
           <p class="timeline-text">
-            Managed local IT configurations, developed automated templates, optimized digital filing <br>
-            architectures, and resolved systems administration tasks to streamline internal operations.
+             Managed local IT configurations, developed automated templates, optimized digital filing <br>
+             architectures, and resolved systems administration tasks to streamline internal operations.
           </p>
         </div>
 
@@ -79,19 +87,64 @@
     </section>
   </main>
 
-    <hr>
+  <!-- Contact Me: Added id="contact" and scroll-section class -->
+  <section id="contact" class="section-container scroll-section">
     <div class="contact-me">
       <a class="contact-link-sleek" href="mailto:lookmonkeyciana@gmail.com">
         Get in touch <span class="arrow">&rarr;</span>
       </a>
     </div>
+  </section>
 
-    <div class="bottom-container">
-      <a class="footer-link" href="https://www.linkedin.com/in/ciana-zamora/">LinkedIn</a>
-      <a class="footer-link" href="https://github.com/Cinnabunnn" target="_blank">GitHub</a>
-      <p class="copyright">© Ciana Zamora.</p>
-    </div>
+  <div class="bottom-container">
+    <a class="footer-link" href="https://www.linkedin.com/in/ciana-zamora/">LinkedIn</a>
+    <a class="footer-link" href="https://github.com/Cinnabunnn" target="_blank">GitHub</a>
+    <p class="copyright">© Ciana Zamora.</p>
+  </div>
 
+  <!-- Smooth Scroll Navigation Highlight Script -->
+ <script>
+    const sections = document.querySelectorAll('.scroll-section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    // 1. FORCED CLICK HIGHLIGHT: Sets the color instantly when clicked
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // 2. SCROLL TRACKING: Handles normal scrolling highlights
+    const observerOptions = {
+      root: null,
+      rootMargin: '-10% 0px -50% 0px', 
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      // Check if we hit the bottom for Contact
+      const scrolledToBottom = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 60;
+
+      if (scrolledToBottom) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const contactLink = document.querySelector('.nav-links a[href="#contact"]');
+        if (contactLink) contactLink.classList.add('active');
+        return;
+      }
+
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => link.classList.remove('active'));
+          const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
+          if (activeLink) activeLink.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+  </script>
 
 </body>
 </html>
