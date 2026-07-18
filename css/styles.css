@@ -1,57 +1,167 @@
 body {
+  background-color: #f8ede3;
+  background-image: url("../images/maze-white.png");
+  color: #798777;
   margin: 0;
+  padding: 0;
   text-align: center;
-  font-family: 'Merriweather', serif;
+  font-family: 'Montserrat', sans-serif;
 }
+
 hr {
-  border-color: #D3E0DC;
+  border-color: #A2B29F;
   border-width: 5px;
   border-style: dotted none none;
   width: 5%;
+  margin: 40px auto;
 }
 
 a {
-  color: #FFC4C4;
+  color: #798777;
   font-family: 'Montserrat', sans-serif;
   margin: 10px 20px;
   text-decoration: none;
 }
 
 a:hover {
-  color: #F3DFE3;
+  color: #798777;
 }
 
-h1 {
-  margin: 50px auto 0 auto;
-  font-size: 5.625rem;
-  font-family: 'Sacramento', cursive;
-  color: #377D71;
+h1, h3 {
+  color: #556253;
 }
 
 h2 {
-  color: #FFC4C4;
-  line-height: normal;
-  font-size: 2.5rem;
+  color: #556253;
   font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
 }
 
-h3 {
-  color: #FBA1A1;
+/* Updated to position: fixed to guarantee it floats down the screen with you */
+.nav-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(248, 237, 227, 0.9); /* Translucent background */
+  backdrop-filter: blur(5px);                  /* Frosted-glass effect */
+  -webkit-backdrop-filter: blur(5px);          /* Safari support */
+  display: flex;
+  justify-content: flex-start;                 /* Aligns nav choices smoothly to the left */
+  align-items: center;
+  padding: 20px 40px;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1000;                               /* Keeps navigation safely layered over images/text */
+  border-bottom: 1px solid rgba(211, 224, 220, 0.5);
+}
+
+.brand-name {
+  font-family: 'Licorice', cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: #798777;
+  font-size: 6rem; 
+  line-height: 1.4;
+  display: block; 
+  margin-bottom: 10px; 
+  margin-top: 120px;                           /* Pushes your name down so it isn't hidden under the fixed nav */
+}
+
+.nav-links a.active {
+  color: #556253 !important;
+  border-bottom: 2px solid #BDD2B6;
+  font-weight: 600;
+}
+
+.nav-links a {
+  color: #798777;
+  transition: color 0.2s ease-in-out;
+}
+
+.nav-links a:hover {
+  color: #556253;
+  border-bottom: 2px solid #BDD2B6;
+}
+
+/* Gives your single-page layout targets clean breathing room on scroll */
+.scroll-section {
+  scroll-margin-top: 100px;                    /* Snaps section titles perfectly below the fixed nav */
+  padding-top: 200px;
+  padding-bottom: 200px;
+}
+
+/* Smooth scrolling when clicking nav links */
+html {
+  scroll-behavior: smooth;
+}
+
+.main-content {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section-container {
+  padding: 40px 0;
+}
+
+.section-heading {
   font-family: 'Montserrat', sans-serif;
+  font-weight: 300;         
+  text-transform: uppercase; 
+  letter-spacing: 2px;      
+  color: #556253;
+  font-size: 1.4rem;        
+  margin-bottom: 40px;      
 }
 
-.top-container {
-  position: relative;
-  background-color: #9ED2C6;
-  padding-top: 100px;
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: left; 
 }
 
-/* .middle-container {
-} */
+.timeline-header h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.3rem;
+}
+
+.timeline-location-date {
+  margin: 0 0 10px 0;
+  font-style: italic;
+  color: #798777;
+  font-size: 0.95rem;
+}
+
+.timeline-text {
+  margin: 0;
+  line-height: 1.6;
+  color: #798777;
+}
 
 .bottom-container {
-  background-color: #139487;
-  padding: 50px 0 20px;
+  margin-top: 60px;
+  padding-bottom: 40px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px; 
+  margin-bottom: 16px;
+}
+
+.footer-link {
+  color: #798777;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #556253;
 }
 
 .contact-me {
@@ -60,27 +170,15 @@ h3 {
 }
 
 .copyright {
-  color: #F3DFE3;
+  color: #A2B29F;
   font-size: 0.75rem;
   padding: 20px;
 }
 
-.top-cloud {
-  position: absolute;
-  right: 300px;
-  top: 50px;
-}
-
-.bottom-cloud {
-  position: absolute;
-  left: 300px;
-  bottom: 300px;
-}
-
 .skill-row {
   width: 50%;
-  margin: 100px auto 100px auto;
-text-align: left;
+  margin: 100px auto;
+  text-align: left;
   line-height: 2;
 }
 
@@ -89,42 +187,30 @@ text-align: left;
   padding-top: 50px;
 }
 
-.dna-img {
-  margin-right: 25px;
-  float: left;
-  width: 25%;
-}
-
-.cinnamon-img {
-  margin-left: 30px;
-  float: right;
-  width: 25%;
-}
-
-.btn {
-  background: #FCDADA;
-  background-image: -webkit-linear-gradient(top, #FCDADA, #FFA5A5);
-  background-image: -moz-linear-gradient(top, #FCDADA, #FFA5A5);
-  background-image: -ms-linear-gradient(top, #FCDADA, #FFA5A5);
-  background-image: -o-linear-gradient(top, #FCDADA, #FFA5A5);
-  background-image: linear-gradient(to bottom, #FCDADA, #FFA5A5);
-  -webkit-border-radius: 8;
-  -moz-border-radius: 8;
-  border-radius: 8px;
+.contact-link-sleek {
+  display: inline-flex;
+  align-items: center;
   font-family: 'Montserrat', sans-serif;
-  color: #ffffff;
-  font-size: 20px;
-  padding: 10px 20px 10px 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #798777;
   text-decoration: none;
-  margin: auto;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  border-bottom: 1px solid transparent;
 }
 
-.btn:hover {
-  background: #FFC4C4;
-  background-image: -webkit-linear-gradient(top, #FFC4C4, #FF869E);
-  background-image: -moz-linear-gradient(top, #FFC4C4, #FF869E);
-  background-image: -ms-linear-gradient(top, #FFC4C4, #FF869E);
-  background-image: -o-linear-gradient(top, #FFC4C4, #FF869E);
-  background-image: linear-gradient(to bottom, #FFC4C4, #FF869E);
-  text-decoration: none;
+.contact-link-sleek .arrow {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.contact-link-sleek:hover {
+  color: #BDD2B6;
+  border-bottom: 1px solid #BDD2B6; 
+}
+
+.contact-link-sleek:hover .arrow {
+  transform: translateX(6px); 
 }
